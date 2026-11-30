@@ -17,22 +17,30 @@ class Led:
     ## Strapping o segnali all'avvio: il led può lampeggiare al boot, ma funzionano.
     _PIN_CON_CAUTELA = (2, 5, 14, 15)
 
-    def __init__(self, n):
+    def __init__(self, n,espS3=True):
         """!
         @brief Inizializza una nuova istanza e porta il led allo stato spento.
         @details Se il pin è tra quelli da usare con cautela, stampa un avviso sulla seriale.
         @param n Il numero del pin da associare al controllo del led.
+        @param espS3 Il booleano che indica se la validazione dei pin deve essere fatta rispetto all'esp32 s3 n16r8.
         @exception ValueError se il pin non è tra quelli utilizzabili per i led.
         """
-        if n in self._PIN_CON_CAUTELA:
-            print(f"Il pin {n} può essere usato per i led, ma potrebbe lampeggiare all'avvio.")
-        elif n not in self._PIN_SICURI:
-            raise ValueError (f"Il pin {n} non può essere collegato a un led! Cambia pin!")
+        self.validate_pin(n,espS3)
+        
         
         self._pin=Pin(n, Pin.OUT, value=0)
         self._sequenziatore=Sequenziatore()
         self._stato=0
         
+    def validate_pin(self,n,espS3):
+        if espS3:
+            pass
+        else:
+            if n in self._PIN_CON_CAUTELA:
+                print(f"Il pin {n} può essere usato per i led, ma potrebbe lampeggiare all'avvio.")
+            elif n not in self._PIN_SICURI:
+                raise ValueError (f"Il pin {n} non può essere collegato a un led! Cambia pin!")
+
 
     def load (self,lista,ripeti=1):
         """!

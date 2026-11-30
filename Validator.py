@@ -17,10 +17,11 @@ class ESP32S3:
     come solo ingresso per prudenza, anche se il datasheet del modulo lo indica come I/O/T.
     """
 
-    ## Capacità
+      ## Capacità
     INGRESSO = "ingresso"
     USCITA = "uscita"
     PWM = "pwm"    # controller LEDC, instradabile su qualunque pin di uscita
+    I2C = "i2c"    # SDA/SCL instradabili su qualunque pin con ingresso e uscita (GPIO matrix)
     ADC1 = "adc1"  # GPIO 1-10, sempre utilizzabile
     ADC2 = "adc2"  # GPIO 11-20, non utilizzabile mentre il Wi-Fi è attivo
     TOUCH = "touch"  # GPIO 1-14
@@ -29,21 +30,22 @@ class ESP32S3:
     STRAPPING = "strapping"  # il livello all'avvio influisce sul boot (GPIO 0, 3, 45, 46)
     USB = "usb"              # D- e D+ dell'USB nativa (GPIO 19, 20)
     UART0 = "uart0"          # TXD0 e RXD0, usati dai messaggi di boot della ROM (GPIO 43, 44)
+    LED = "led"              # LED RGB di bordo: GPIO 38 sulla v1.1, GPIO 48 sulla v1.0
 
     ## Elenco delle capacità riconosciute da valida().
-    _CAPACITA = (INGRESSO, USCITA, PWM, ADC1, ADC2, TOUCH)
+    _CAPACITA = (INGRESSO, USCITA, PWM, I2C, ADC1, ADC2, TOUCH)
     ## Elenco degli avvisi, a scopo documentativo: valida() li controlla uno per uno.
-    _AVVISI = (STRAPPING, USB, UART0)
+    _AVVISI = (STRAPPING, USB, UART0, LED)
 
     ## Capacità di un pin digitale generico.
-    _IO = (INGRESSO, USCITA, PWM)
+    _IO = (INGRESSO, USCITA, PWM, I2C)
 
     ## Tabella pin -> caratteristiche (capacità e avvisi).
     _PIN = {
-        0: _IO + (STRAPPING,),
+        0: _IO + (STRAPPING,),  # pulsante BOOT; a livello basso al reset avvia il download mode
         1: _IO + (ADC1, TOUCH),
         2: _IO + (ADC1, TOUCH),
-        3: _IO + (ADC1, TOUCH, STRAPPING),
+        3: _IO + (ADC1, TOUCH, STRAPPING),  # sorgente JTAG
         4: _IO + (ADC1, TOUCH),
         5: _IO + (ADC1, TOUCH),
         6: _IO + (ADC1, TOUCH),
@@ -55,24 +57,24 @@ class ESP32S3:
         12: _IO + (ADC2, TOUCH),
         13: _IO + (ADC2, TOUCH),
         14: _IO + (ADC2, TOUCH),
-        15: _IO + (ADC2,),
-        16: _IO + (ADC2,),
+        15: _IO + (ADC2, ),
+        16: _IO + (ADC2, ),
         17: _IO + (ADC2,),
         18: _IO + (ADC2,),
         19: _IO + (ADC2, USB),
         20: _IO + (ADC2, USB),
         21: _IO,
-        38: _IO,
-        39: _IO,
-        40: _IO,
-        41: _IO,
-        42: _IO,
+        38: _IO + (LED,),  # LED RGB sulla v1.1
+        39: _IO ,
+        40: _IO ,
+        41: _IO ,
+        42: _IO ,
         43: _IO + (UART0,),
         44: _IO + (UART0,),
-        45: _IO + (STRAPPING,),
-        46: (INGRESSO, STRAPPING),  # da verificare: il datasheet indica I/O/T, qui solo ingresso
+        45: _IO + (STRAPPING,),  # tensione della flash (VDD_SPI)
+        46: _IO + (STRAPPING,),  # modalità di boot e messaggi di boot
         47: _IO,
-        48: _IO,
+        48: _IO + (LED,),  # LED RGB sulla v1.0
     }
 
 

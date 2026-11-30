@@ -4,12 +4,11 @@ from umqtt.simple import MQTTClient
 
 
 class ConnessioneMQTT:
-    def __init__(
-        self,
-        ssid,
-        password,
-        mqtt_broker,
-        client_id,
+    def __init__(self,
+        ssid="test",
+        password="12345678",
+        mqtt_broker="192.168.137.111",
+        client_id="Esp32",
         mqtt_port=1883,
         wifi_timeout=15,
         user=None,
