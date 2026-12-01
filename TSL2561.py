@@ -2,6 +2,8 @@ import time
 import ustruct
 
 """
+todo devo capire perchè i pin sono 5
+
 Esempio di utilizzo non bloccante from machine import I2C, Pin
 from TSL2561 import TSL2561
 from Cronometro import Cronometro
