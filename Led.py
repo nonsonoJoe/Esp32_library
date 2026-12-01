@@ -1,5 +1,7 @@
-from machine import Pin # type: ignore
+from machine import Pin 
 from Sequenziatore import Sequenziatore
+from Validator import Validator
+
 class Led:
     """!
     @brief Questa classe modella un led collegato a un pin dell'ESP32.
@@ -12,10 +14,8 @@ class Led:
     chiamata di async_execute() il led torna al valore del passo corrente. Per dare la
     precedenza al comando manuale bisogna chiamare prima stop() o load().
     """
-    ## Pin dell'ESP32 utilizzabili come uscita digitale per un led.
-    _PIN_SICURI = (4, 13, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33)
-    ## Strapping o segnali all'avvio: il led può lampeggiare al boot, ma funzionano.
-    _PIN_CON_CAUTELA = (2, 5, 14, 15)
+    val=Validator()
+    val.valida(n,(Validator.USCITA,))
 
     def __init__(self, n,espS3=True):
         """!

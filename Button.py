@@ -1,5 +1,6 @@
 from machine import Pin
 from Cronometro import Cronometro
+from Validator import Validator
 
 class Button:
     """!
@@ -25,12 +26,6 @@ class Button:
     ## Evento: pressione e rilascio
     ENTRAMBI = 11
 
-    ## Pin dell'ESP32 sempre utilizzabili per un bottone.
-    _PIN_SICURI = (4, 13, 14, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33)
-    ## Pin di strapping: funzionano, ma possono interferire con l'avvio (0 è il tasto BOOT).
-    _PIN_CON_CAUTELA = (0, 2, 5, 15)
-    ## Pin solo ingresso, senza resistenze di pull up o pull down interne.
-    _PIN_SENZA_PULL = (34, 35, 36, 39)
 
     def __init__(self, n, mode, bounce_time):
         """!
@@ -43,21 +38,16 @@ class Button:
         @param bounce_time Tempo in ms durante il quale true_press() ignora le pressioni successive a un fronte.
         @exception ValueError se il pin non è utilizzabile, se mode non è valido o se bounce_time è negativo.
         """
-        senza_pull = n in self._PIN_SENZA_PULL
-        if not (n in self._PIN_SICURI or n in self._PIN_CON_CAUTELA or senza_pull):
-            raise ValueError(f"Il pin {n} non può essere collegato a un bottone! Cambia pin!")
+        val=Validator()
+        val.valida(n,(Validator.INGRESSO,))
+        
         if mode not in (self.PULL_UP, self.PULL_DOWN):
             raise ValueError(f"Il mode {mode} non è valido. Usa +1 (pull up) o -1 (pull down)!")
         if bounce_time < 0:
             raise ValueError(f"Il tempo {bounce_time} è negativo. Usa 0 o un valore positivo in ms!")
 
-        if n in self._PIN_CON_CAUTELA:
-            print(f"Il pin {n} può essere usato per i bottoni, ma interferisce con l'avvio.")
-        if senza_pull:
-            print(f"Il pin {n} non ha resistenze interne: aggiungi una resistenza esterna.")
-            pull = None
-        else:
-            pull = Pin.PULL_UP if mode == self.PULL_UP else Pin.PULL_DOWN
+        
+        pull = Pin.PULL_UP if mode == self.PULL_UP else Pin.PULL_DOWN
 
         ## Pin hardware del bottone
         self._pin = Pin(n, Pin.IN, pull)

@@ -1,12 +1,11 @@
 from machine import Pin, PWM
+from Validator import Validator
 class PuWM:
     """!
     @brief Questa classe modella un led o qualsiasi componente controllato con la PWM (pulse width modulation).
     @details Espone i metodi costruttore(n,f), set_duty(d), set_freq(f), get_duty()
     """
-    PWM_PINS = (0, 1, 2, 3, 4, 5, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33)
-    STRAPPING_PINS = (0,2,5,12,15)
-    REPL_PINS = (1,3)
+    
 
     def __init__(self, n, f=5000):
         """!
@@ -15,23 +14,12 @@ class PuWM:
         @param  f Il valore della frequenza
         """
         self.__check_freq(f)
-        self.__pwm=PWM(Pin(self.__check_pin(n)))
+        val=Validator()
+        val.valida(n,(Validator.PWM,))
+        self.__pwm=PWM(Pin(n))
         self.set_duty(0)
         self.set_freq(f)#chiamata a __check_freq() ulteriore.
 
-    def __check_pin(self,p):
-        """!
-        @brief Valuta la correttezza del pin.
-        @param  p Il pin che va connesso al componente da controllare.
-        @return Il valore di p. Può sollevare eccezioni
-        """
-        if p not in self.PWM_PINS:
-            raise ValueError(f"Il pin {p} non è un pin valido, usa uno dei pin {self.PWM_PINS}!")
-        if p in self.STRAPPING_PINS:
-            print(f"Il pin {p} è corretto ma è anche un pin di boot. Assicurati di non averli forzati a un certo valore all'avvio!")
-        if p in self.REPL_PINS:
-            print(f"Il pin {p} è corretto ma potrebbe disturbare la console. Se qualcosa va storto evita i pin {self.REPL_PINS}!")
-        return p
     
     def __check_duty(self,d):
         if not isinstance(d, int):
