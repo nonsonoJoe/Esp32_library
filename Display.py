@@ -3,7 +3,7 @@ import ssd1306
 import framebuf
 
 class Display:
-   """!
+    """!
     @brief Incapsula un display OLED SSD1306 collegato tramite bus I2C.
 
     @details La classe crea il bus I2C e il driver ssd1306.SSD1306_I2C e ne espone
