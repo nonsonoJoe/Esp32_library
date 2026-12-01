@@ -14,8 +14,7 @@ class Led:
     chiamata di async_execute() il led torna al valore del passo corrente. Per dare la
     precedenza al comando manuale bisogna chiamare prima stop() o load().
     """
-    val=Validator()
-    val.valida(n,(Validator.USCITA,))
+    
 
     def __init__(self, n,espS3=True):
         """!
@@ -25,23 +24,15 @@ class Led:
         @param espS3 Il booleano che indica se la validazione dei pin deve essere fatta rispetto all'esp32 s3 n16r8.
         @exception ValueError se il pin non è tra quelli utilizzabili per i led.
         """
-        self.validate_pin(n,espS3)
         
+        val=Validator()
+        val.valida(n,(Validator.USCITA,))
         
         self._pin=Pin(n, Pin.OUT, value=0)
         self._sequenziatore=Sequenziatore()
         self._stato=0
         
-    def validate_pin(self,n,espS3):
-        if espS3:
-            pass
-        else:
-            if n in self._PIN_CON_CAUTELA:
-                print(f"Il pin {n} può essere usato per i led, ma potrebbe lampeggiare all'avvio.")
-            elif n not in self._PIN_SICURI:
-                raise ValueError (f"Il pin {n} non può essere collegato a un led! Cambia pin!")
-
-
+   
     def load (self,lista,ripeti=1):
         """!
         @brief Carica un comportamento da eseguire in modo non bloccante.
