@@ -1,6 +1,43 @@
 from machine import Pin
 from Validator import Validator
 
+"""
+from time import sleep_ms
+from SensoreMagnetico import SensoreMagnetico   # modifica con il nome reale del tuo file
+
+PIN_DO = 4   # modifica in base al cablaggio
+
+sensore = SensoreMagnetico(PIN_DO)
+# Se i messaggi risultano invertiti, prova:
+# sensore = SensoreMagnetico(PIN_DO, attivo_alto=False)
+
+print("=== TEST SENSORE MAGNETICO ===")
+print("Livello a riposo (senza magnete):", sensore.read())
+print("Avvicina e allontana un magnete dal sensore (Ctrl+C per uscire)\n")
+
+stato_precedente = None
+cambi = 0
+
+try:
+    while True:
+        raw = sensore.read()
+        presente = sensore.magnete_presente()
+
+        # Stampa solo quando lo stato cambia
+        if presente != stato_precedente:
+            if presente:
+                print("MAGNETE PRESENTE  (raw =", raw, ")")
+            else:
+                print("Nessun magnete    (raw =", raw, ")")
+            stato_precedente = presente
+            cambi += 1
+
+        sleep_ms(100)
+except KeyboardInterrupt:
+    print("\nTest terminato. Cambi di stato rilevati:", cambi)
+    if cambi <= 1:
+        print("Nessun cambio: controlla cablaggio, alimentazione (3V3) e trimmer.")
+"""
 class SensoreMagnetico:
     """!
     @brief Questa classe modella un sensore di Hall magnetico (modulo Keyes KT0193F) usato solo tramite l'uscita digitale.

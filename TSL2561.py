@@ -5,30 +5,36 @@ import ustruct
 todo devo capire perchè i pin sono 5
 
 Esempio di utilizzo non bloccante from machine import I2C, Pin
+from machine import I2C, Pin
+from time import sleep_ms
 from TSL2561 import TSL2561
 from Cronometro import Cronometro
 
-# Adatta pin e bus alla tua scheda
-i2c = I2C(0, scl=Pin(22), sda=Pin(21))
-print(i2c.scan())            # atteso [41], [57] o [73]
+# Adatta i pin alla tua scheda (qui valori di esempio per ESP32-S3)
+SCL = 4
+SDA = 5
 
-sensore = TSL2561(i2c)       # address=0x39 di default
-sensore.integration_time(402)   # massima sensibilità, misura ogni 402 ms
-sensore.gain(1)                 # 16 solo per ambienti molto bui
-sensore.active(True)            # lo teniamo acceso: le letture non bloccano
+i2c = I2C(0, scl=Pin(SCL), sda=Pin(SDA))
+print("Dispositivi I2C trovati:", i2c.scan())   # atteso [41], [57] o [73]
 
-PERIODO_MS = 1000            # deve essere > 450 ms (tempo di integrazione)
+sensore = TSL2561(i2c)           # address=0x39 (57) di default
+sensore.integration_time(402)
+sensore.gain(1)
+sensore.active(True)
+
+PERIODO_MS = 1000
 cron = Cronometro(avvia=True)
 
 while True:
     if cron.scaduto(PERIODO_MS):
-        cron.avanza(PERIODO_MS)          # niente deriva nel tempo
+        cron.avanza(PERIODO_MS)
         try:
             lux = sensore.read()
             print("Luminosità: {:.1f} lux".format(lux))
         except ValueError:
-            # sensore saturo (troppa luce): riduci guadagno/tempo
             print("Sensore saturo")
+    sleep_ms(10)
+
 
    
 """

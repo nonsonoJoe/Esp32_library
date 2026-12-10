@@ -29,13 +29,69 @@ class SensoreUS:
     garantisce da sola, aspettando se serve.
 
     @code
-    sensore = SensoreUS(trig=4, echo=5)
-    while True:
-        d = sensore.misura()
-        if d is None:
-            print("Nessun oggetto in range")
-        else:
-            print(f"{d:.1f} cm")
+    from machine import Pin, time_pulse_us
+    from time import sleep_us, sleep_ms
+    from SensoreUS import SensoreUS   # modifica con il nome reale del tuo file
+
+    TRIG = 5   # modifica in base al cablaggio
+    ECHO = 4
+
+
+    def test_raw():
+        
+        trig = Pin(TRIG, Pin.OUT, value=0)
+        echo = Pin(ECHO, Pin.IN)
+
+        print("ECHO a riposo:", echo.value(), "(atteso 0)")
+
+        for i in range(5):
+            trig.value(0)
+            sleep_us(2)
+            trig.value(1)
+            sleep_us(10)
+            trig.value(0)
+
+            durata = time_pulse_us(echo, 1, 30000)
+
+            if durata == -2:
+                print(i, "-> -2: ECHO non e' mai salito (sensore non risponde)")
+            elif durata == -1:
+                print(i, "-> -1: ECHO e' salito ma non e' sceso (problema su ECHO)")
+            else:
+                print(i, "->", durata, "us =", round(durata * 0.01715, 1), "cm")
+            sleep_ms(100)
+
+
+    def test_classe():
+        
+        sensore = SensoreUS(trig=TRIG, echo=ECHO)
+
+        print("\nDurata impulso:")
+        for _ in range(5):
+            print("  durata_us =", sensore.durata_us())
+
+        print("\nDistanza:")
+        for _ in range(10):
+            d = sensore.misura()
+            if d is None:
+                print("  nessun oggetto in range")
+            else:
+                print("  {:.1f} cm".format(d))
+            sleep_ms(300)
+
+        print("\nMediana su 5 campioni:", sensore.misura(campioni=5))
+
+
+    print("=== TEST 1: pin e sensore (senza classe) ===")
+    print("Metti un oggetto piatto a 10-30 cm dal sensore\n")
+    test_raw()
+
+    print("\n=== TEST 2: classe SensoreUS ===")
+    try:
+        test_classe()
+    except Exception as e:
+    print("Errore nella classe:", type(e).__name__, e)
+
     @endcode
     """
 

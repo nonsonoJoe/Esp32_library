@@ -20,9 +20,35 @@ class SensoreIR:
 
     @par Esempio
     @code
-    sensore = SensoreIR(pin=25)
-    if sensore.ostacolo_rilevato():
-        print("Ostacolo!")
+    from time import sleep_ms
+    from SensoreIR import SensoreIR
+
+    # Sensore collegato al GPIO 4 (modificare in base al cablaggio)
+    sensore = SensoreIR(40)
+
+    # Se il sensore si comporta al contrario, usare:
+    # sensore = SensoreIR(4, attivo_basso=False)
+
+    print("Test sensore IR - avvicina una mano al sensore (Ctrl+C per uscire)")
+
+    stato_precedente = None
+
+    try:
+        while True:
+            raw = sensore.leggi_raw()
+            ostacolo = sensore.ostacolo_rilevato()
+
+            # Stampa solo quando lo stato cambia, per non inondare la console
+            
+            if ostacolo:
+                print("OSTACOLO RILEVATO (raw =", raw, ")")
+            else:
+                print("Nessun ostacolo   (raw =", raw, ")")
+            stato_precedente = ostacolo
+
+            sleep_ms(200)
+    except KeyboardInterrupt:
+    print("Test terminato")
     @endcode
     """
 

@@ -12,7 +12,7 @@ from TastierinoNumerico import Keypad4x4
 from InserimentoPin import InserimentoPin
 import time
 
-kp = Keypad4x4(row_pins=[4, 5, 6, 7], col_pins=[15, 16, 17, 18])
+kp = Keypad4x4(row_pins=[18,17,16,15], col_pins=[7,6,5,4])
 ins = InserimentoPin(kp, min_len=4, max_len=6, timeout_ms=10000)
 
 while True:
@@ -26,6 +26,7 @@ while True:
         elif tipo == InserimentoPin.RIFIUTATO:
             print("Troppo corto")
     time.sleep_ms(5)
+
 @endcode
 
 @version 1.0

@@ -24,10 +24,10 @@ octal anche 33-37).
 
 @par Esempio minimo
 @code{.py}
-from keypad4x4 import Keypad4x4
+from TastierinoNumerico import Keypad4x4
 import time
 
-kp = Keypad4x4(row_pins=[4, 5, 6, 7], col_pins=[15, 16, 17, 18])
+kp = Keypad4x4(row_pins=[18,17,16,15], col_pins=[7,6,5,4])
 
 while True:
     key = kp.get_key()
