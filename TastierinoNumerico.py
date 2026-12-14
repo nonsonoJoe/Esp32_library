@@ -1,5 +1,5 @@
 """!
-@file keypad4x4.py
+@file TastierinoNumerico.py
 @brief Driver MicroPython non bloccante per tastierino a membrana 4x4 (B08CSRKKVJ).
 @details
 Il modulo gestisce una matrice di 16 tasti (4 righe x 4 colonne) con:
@@ -24,10 +24,10 @@ octal anche 33-37).
 
 @par Esempio minimo
 @code{.py}
-from TastierinoNumerico import Keypad4x4
+from TastierinoNumerico import TastierinoNumerico
 import time
 
-kp = Keypad4x4(row_pins=[18,17,16,15], col_pins=[7,6,5,4])
+kp = TastierinoNumerico(row_pins=[18,17,16,15], col_pins=[7,6,5,4])
 
 while True:
     key = kp.get_key()
@@ -45,7 +45,7 @@ from machine import Pin
 import time
 
 
-class Keypad4x4:
+class TastierinoNumerico:
     """!
     @brief Gestione non bloccante di un tastierino matriciale 4x4.
 
@@ -67,7 +67,7 @@ class Keypad4x4:
 
     @par Esempio con auto-repeat
     @code{.py}
-    kp = Keypad4x4([4, 5, 6, 7], [15, 16, 17, 18],
+    kp = TastierinoNumerico([4, 5, 6, 7], [15, 16, 17, 18],
                    debounce_ms=30, repeat_delay_ms=500, repeat_ms=100)
     @endcode
 

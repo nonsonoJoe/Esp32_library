@@ -1,10 +1,10 @@
 from DimmableLed import DimmableLed
 
-class RgbLed:
+class LedRGB:
     """!
     @brief Questa classe modella un led RGB a catodo comune, con i tre colori regolabili in PWM.
 
-    @details Espone il costruttore RgbLed(r,g,b) e i metodi set_rgb(), set_duty(), on(), off(),
+    @details Espone il costruttore LedRGB(r,g,b) e i metodi set_rgb(), set_duty(), on(), off(),
     load(), stop(), async_execute().
     Ogni canale è un DimmableLed, quindi valgono le stesse regole: il led può essere comandato
     direttamente oppure caricando una sequenza di colori con load() ed eseguendola in modo
