@@ -24,6 +24,7 @@ sensore_us_out = SensoreUS(41,42)
 tastierno = TastierinoNumerico (11, 12, 13, 14, 15, 16, 17, 18)
 led_RGB =LedRGB(47,48,38)
 
+#TODO settare uno stato iniziale a questi componenti, se serve
 #inizializzazione sensore di luce
 SCL = 4
 SDA = 5
@@ -47,3 +48,5 @@ btn_riavvio = Button(0,+1,250)
 btn_luce = Button(3,+1,250)
 
 #da settare gli handler
+
+
